@@ -1,0 +1,142 @@
+{
+  "archivo": "datos_calidad_test09.csv",
+  "sha256_original": "8a301d73967061b6d7393f9bc1d10fa986dfdebd2e9d3169d63e5454cef0c604",
+  "numeracion": "Encabezado en línea 1; primera observación en línea 2.",
+  "politica": {
+    "faltantes": "Excluir registro incompleto, sin imputar.",
+    "duplicados": "Comparar todas las columnas originales y conservar la primera aparición. Detener ante clave residual repetida.",
+    "geometria": "Exigir L_m, b_m y h_m estrictamente positivos.",
+    "unidades": "m: multiplicar por 1000; mm: conservar; otra unidad: excluir."
+  },
+  "antes": {
+    "filas": 71,
+    "vigas": 14,
+    "faltantes_por_columna": {
+      "beam_id": 0,
+      "case_id": 0,
+      "L_m": 0,
+      "b_m": 0,
+      "h_m": 0,
+      "E_Pa": 1,
+      "P_N": 1,
+      "nu": 0,
+      "delta_valor": 0,
+      "origen": 0,
+      "unidad_delta": 0
+    },
+    "filas_con_faltantes": 2,
+    "copias_excedentes": 1,
+    "geometrias_invalidas": 1,
+    "unidades": {
+      "mm": 64,
+      "m": 7
+    }
+  },
+  "despues": {
+    "filas": 67,
+    "vigas": 14,
+    "faltantes_por_columna": {
+      "beam_id": 0,
+      "case_id": 0,
+      "L_m": 0,
+      "b_m": 0,
+      "h_m": 0,
+      "E_Pa": 0,
+      "P_N": 0,
+      "nu": 0,
+      "origen": 0,
+      "delta_mm": 0
+    },
+    "copias_excedentes": 0,
+    "geometrias_invalidas": 0,
+    "unidad_delta_mm": "mm",
+    "filas_en_mm": 67
+  },
+  "n_rechazadas": 4,
+  "rechazadas": [
+    {
+      "linea": 7,
+      "beam_id": "V013",
+      "case_id": "C01",
+      "motivos": [
+        "Faltante: E_Pa"
+      ]
+    },
+    {
+      "linea": 18,
+      "beam_id": "V015",
+      "case_id": "C02",
+      "motivos": [
+        "Faltante: P_N"
+      ]
+    },
+    {
+      "linea": 26,
+      "beam_id": "V016",
+      "case_id": "C05",
+      "motivos": [
+        "Dimensión no positiva"
+      ]
+    },
+    {
+      "linea": 72,
+      "beam_id": "V013",
+      "case_id": "C03",
+      "motivos": [
+        "Duplicado exacto posterior a la primera aparición"
+      ]
+    }
+  ],
+  "n_conversiones": 7,
+  "conversiones_m_a_mm": [
+    {
+      "linea": 2,
+      "beam_id": "V012",
+      "case_id": "C01",
+      "delta_m": 0.00013494600000000002,
+      "delta_mm": 0.134946
+    },
+    {
+      "linea": 13,
+      "beam_id": "V014",
+      "case_id": "C02",
+      "delta_m": 0.000856275,
+      "delta_mm": 0.856275
+    },
+    {
+      "linea": 24,
+      "beam_id": "V016",
+      "case_id": "C03",
+      "delta_m": 0.002540405,
+      "delta_mm": 2.540405
+    },
+    {
+      "linea": 35,
+      "beam_id": "V018",
+      "case_id": "C04",
+      "delta_m": 0.00095635,
+      "delta_mm": 0.95635
+    },
+    {
+      "linea": 46,
+      "beam_id": "V020",
+      "case_id": "C05",
+      "delta_m": 0.00048766,
+      "delta_mm": 0.48766
+    },
+    {
+      "linea": 57,
+      "beam_id": "V023",
+      "case_id": "C01",
+      "delta_m": 0.000124204,
+      "delta_mm": 0.124204
+    },
+    {
+      "linea": 68,
+      "beam_id": "V025",
+      "case_id": "C02",
+      "delta_m": 0.00030276500000000003,
+      "delta_mm": 0.302765
+    }
+  ]
+}

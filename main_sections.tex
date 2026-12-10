@@ -1,0 +1,45 @@
+\begin{abstract}
+Se auditaron 71 registros de deflexión correspondientes a 14 vigas. Se conservaron 67 casos, incluidos siete cuya deflexión se convirtió de metros a milímetros. La limpieza mantuvo las 14 vigas y permitió agrupar sus casos de carga en tres subconjuntos disjuntos. Se documentaron las líneas de origen para que cada exclusión y conversión se pueda comprobar en el CSV.
+\end{abstract}
+\section{Diagnóstico del archivo original}
+Cada registro identifica una viga (\texttt{beam\_id}) y un caso de carga (\texttt{case\_id}). Se revisaron todas las columnas en busca de faltantes, se compararon filas completas para detectar copias y se exigieron longitud, ancho y altura estrictamente positivos. La unidad de cada deflexión se leyó de \texttt{unidad\_delta}, conforme a la consigna del curso \citep{curso}.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Indicador & Antes & Después\\
+\midrule
+Registros & 71 & 67\\
+Vigas distintas & 14 & 14\\
+Filas con algún faltante & 2 & 0\\
+Copias exactas excedentes & 1 & 0\\
+Filas con geometría inválida & 1 & 0\\
+Deflexiones expresadas en m & 7 & 0\\
+Deflexiones expresadas en mm & 64 & 67\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Las cuatro filas excluidas estaban expresadas en mm. El balance de la columna final es, por tanto, $64-4+7=67$ deflexiones en mm.
+\section{Decisiones de limpieza}
+Las líneas se cuentan desde el encabezado (línea 1). En la línea 7 (V013/C01) falta el módulo de elasticidad \texttt{E\_Pa} y en la 18 (V015/C02) falta la carga \texttt{P\_N}. Se excluyeron ambos casos para conservar registros completos sin imputar propiedades ni cargas. En la línea 26 (V016/C05) el ancho vale $-0{,}25$ m. Tomar su valor absoluto supondría conocer el ancho correcto, por lo que se excluyó el caso. La línea 72 (V013/C03) repite todas las columnas de la línea 9. Se conservó la primera aparición para que el caso tuviera un solo registro.
+\par En las líneas 2, 13, 24, 35, 46, 57 y 68 se aplicó $\delta_{\rm mm}=1000\,\delta_{\rm m}$. Por ejemplo, para V012/C01, $0{,}000134946$ m equivale a $0{,}134946$ mm (valores redondeados al mostrarlos). Las filas rotuladas en mm conservaron su magnitud. El archivo limpio expresa toda la deflexión en \texttt{delta\_mm}.
+\newpage
+\section{Partición por estructura}
+Los casos de una misma viga comparten geometría y material. Dividir por fila permitiría que un modelo viera una viga durante el entrenamiento y volviera a encontrarla bajo otra carga en la prueba. Se tomó la viga como unidad de partición. Se ordenaron sus 14 identificadores y se barajaron con semilla 9, reservando dos vigas para validación y dos para prueba. La asignación se hizo sin consultar deflexiones.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Conjunto & Identificadores de viga & Vigas & Casos\\
+\midrule
+Entrenamiento & V012, V014, V015, V016, V017, & 10 & 48\\
+ & V019, V020, V021, V022, V024 & &\\
+Validación & V018, V023 & 2 & 10\\
+Prueba & V013, V025 & 2 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent El script comprueba que las tres intersecciones por pares estén vacías, que la unión cubra las 14 vigas y que la suma de casos coincida con las 67 filas limpias. Prueba contiene nueve casos porque V013 perdió el caso C01.
+\par La conversión de m a mm usa un factor físico fijo. Si se estandarizaran variables para entrenar un modelo, la media y la desviación se estimarían solo en entrenamiento y se aplicarían sin recalcular a validación y prueba. Incluir estas últimas al ajustar el escalador introduciría información de las vigas reservadas \citep{sklearn}.
+\section{Alcance y trazabilidad}
+El campo \texttt{origen} identifica datos sintéticos analíticos con cortante. La auditoría demuestra consistencia de unidades, completitud de las filas retenidas y separación de estructuras. Con dos vigas de prueba, sin mediciones experimentales ni predicciones de un modelo entrenado, estos resultados no permiten estimar el error en vigas reales ni validar una simulación ANSYS.
+\par El script reconstruye el CSV limpio y los dos JSON a partir del original. El reporte conserva la huella SHA-256 del archivo de entrada, las causas de exclusión y los valores antes y después de cada conversión.
+\paragraph{Declaración de uso de IA.} Se utilizó ChatGPT para elaborar el código, proponer la política de limpieza y redactar el informe. Los conteos se comprobaron ejecutando el script y contrastando sus salidas con el CSV original. La evidencia numérica procede de estos archivos.
