@@ -1,0 +1,34 @@
+{
+  "train": [
+    "V012",
+    "V014",
+    "V015",
+    "V016",
+    "V017",
+    "V019",
+    "V020",
+    "V021",
+    "V022",
+    "V024"
+  ],
+  "validation": [
+    "V018",
+    "V023"
+  ],
+  "test": [
+    "V013",
+    "V025"
+  ],
+  "filas": {
+    "train": 48,
+    "validation": 10,
+    "test": 9
+  },
+  "intersecciones": {
+    "train_validation": [],
+    "train_test": [],
+    "validation_test": []
+  },
+  "semilla": 9,
+  "metodo": "IDs ordenados y barajados con random.Random(9). Primera reserva: validation; segunda: test; resto: train."
+}
